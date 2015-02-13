@@ -1,0 +1,27 @@
+# Commando User Documentation
+## Commands
+### commando_exec
+### commando_new_file
+### commando_open_file
+### commando_show_panel
+### commando_quick_panel
+### commando_input_panel
+### commando_ok_cancel_dialog
+### commando_switch
+## Classes
+### Commando
+#### ApplicationCommando
+#### WindowCommando
+#### TextCommando
+## Functions
+### commando
+### get_window_by_id
+### get_window_by_context
+### get_view_by_id
+### get_view_by_context
+### panel
+### quick_panel
+### input_panel
+### new_file
+### open_file
+### exec_command
