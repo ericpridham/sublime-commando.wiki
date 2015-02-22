@@ -21,9 +21,17 @@ However, a command can potentially change the execution by injecting more comman
 
 **Commando Cmd** (a.k.a. commando command) - A single command that can be used within a *Commando Run*.
 
+## Commands
+
+Notes:
+
 **Input Parameter** - Every commando command accepts a special parameter called "input".  If provided, that value is used as the input to the command in place of the standard input (e.g. the output of the previous command.)
 
-## Commands
+**Variable Substitutions** - Some variable substitutions are supported within string command arguments (and within the "cmd" list in `command_exec`).  These are:
+
+* $file - Replaced with the full path filename of the file in the current buffer.
+* $input - The input of the command (usually the output of the previous command.
+* More to come ...
 
 ### commando_exec
 
