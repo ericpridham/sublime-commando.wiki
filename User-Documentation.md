@@ -21,6 +21,8 @@ However, a command can potentially change the execution by injecting more comman
 
 **Commando Cmd** (a.k.a. commando command) - A single command that can be used within a *Commando Run*.
 
+**Input Parameter** - Every commando command accepts a special parameter called "input".  If provided, that value is used as the input to the command in place of the standard input (e.g. the output of the previous command.)
+
 ## Commands
 
 ### commando_exec
@@ -172,10 +174,33 @@ _List the files in my home directory in a quick panel, and then opens the select
 
 ### commando_input_panel
 
+Prompts for input.
+
 #### Input
+
+Unused
+
 #### Output
+
+The value entered.
+
 #### Args
+
+caption - The prompt. Required.
+
+initial_text - The value to pre-fill the input box with. Default: None
+
+on_done - The commands to run when a value is entered.
+
 #### Example
+
+```json
+["commando_input_panel", {"caption": "Filename: ", "initial_text": "/Users/eric/.gitconfig",
+"on_done": "commando_open_file",
+"on_cancel": [["commando_show_panel", {"input": "CANCELED!"}]]}]
+```
+
+_Open the file entered in the input panel (defaults to my .gitconfig). If the input is canceled (escape is pressed) then a panel is opened with the message "CANCELED!"_
 
 ### commando_ok_cancel_dialog
 
