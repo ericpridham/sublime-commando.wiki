@@ -11,7 +11,7 @@
 }}
 ```
 
-The `commands` parameter is a list of commando commands.  Each commando command is either a string (for a command that doesn't require any parameters), or a list with two elements [<command>, <args>] where <args> is a dict.
+The `commands` parameter is a list of commando commands.  Each commando command is either a string (for a command that doesn't require any parameters), or a list with two elements [_command_, _args_] where _args_ is a dict.
 
 ## Core Concepts
 
@@ -39,11 +39,11 @@ The stdout of the executed command.
 
 cmd - The command to be executed, sent as a list (i.e. ["ls", "-l", "/path/to/somewhere"]).
 
-working_dir (optional) - The directory to execute the command from. By default it is the path to the current open file (or the path to the first folder in the project).
+working_dir - The directory to execute the command from. Default: he path to the current open file (or the path to the first folder in the project).
 
-env (optional) - A dict containing environment variables to be set for the command.
+env - A dict containing environment variables to be set for the command. Default: None
 
-encoding (optional) - The expected encoding of the output of the command. Default is "utf-8".
+encoding - The expected encoding of the output of the command. Default: "utf-8".
 
 #### Example
 
@@ -54,6 +54,32 @@ encoding (optional) - The expected encoding of the output of the command. Defaul
 _Outputs a detailed list of files in /path/to/somewhere_
 
 ### commando_new_file
+
+Creates a new buffer.
+
+#### Input
+
+Used as the contents of the new buffer.
+
+#### Output
+
+The contents of the buffer.
+
+#### Args
+
+name - The name of the buffer. Will be used as the title of the tab, and the default name if the buffer is saved to a file.
+
+scratch - The scratch flag for the buffer. Scratch buffers are never marked as dirty. Usually used for display-only buffers that aren't meant to be saved  Default: false
+
+readonly - The read-only flag for the buffer. Read-only buffers can't be edited.  Default: false
+
+syntax - The syntax file to use for new buffer. If the value is just a name (not a path) it assumes the full path Packages/_syntax_/_syntax_.tmLanguage. Default: None
+
+#### Example
+
+```json
+["commando_new_file", {"syntax": "Diff", "scratch": true, "readonly": true, "name": "Git Diff"}]
+```
 
 ### commando_open_file
 
