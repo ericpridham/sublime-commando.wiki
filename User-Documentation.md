@@ -109,7 +109,7 @@ None.
 "commando_open_file"
 ```
 
-_Opens the first file in my home directory. (TODO: This doesn't quite work yet due to a bug in v0.2.0, but it will!)_
+_Opens the first file in my home directory._
 
 ### commando_show_panel
 
@@ -150,15 +150,14 @@ The value selected from the drop-down.
 
 #### Args
 
-on_done - A list of commands (a.k.a. **Commando Run**) to execute after an item is selected in the drop-down.  Note: If this parameter is provided, the normal execution path is abandoned, meaning any commands in the original run after this command is ignored.  If this parameter is not provided, the remaining commands in the run are used instead.
+on_done - A list of commands (a.k.a. **Commando Run**) to execute after an item is selected in the drop-down, but before any remaining commands.
 
 #### Example
 
 ```json
 ["commando_exec", {"cmd": ["find", "/Users/eric", "-depth", "1", "-type", "f"]}],
 "commando_split",
-["commando_quick_panel", {"on_done": ["commando_open_file"]}],
-"commando_show_panel" // note, this is ever executed
+["commando_quick_panel", {"on_done": ["commando_open_file"]}]
 ```
 
 _or_
@@ -190,11 +189,11 @@ caption - The prompt. Required.
 
 initial_text - The value to pre-fill the input box with. Default: None
 
-on_done - A list of commands (a.k.a. **Commando Run**) to execute after a value is entered. Note: If this parameter is provided, the normal execution path is abandoned, meaning any commands in the original run after this command is ignored.  If this parameter is not provided, the remaining commands in the run are used instead.
+on_done - A list of commands (a.k.a. **Commando Run**) to execute after a value is entered, but before any remaining commands.
 
 on_change - A **Commando Run** to execute every time a value is changed. The input will be the new value.
 
-on_cancel - A **Commando Run** to execute if the prompt is dismissed (i.e. the user hits escape).
+on_cancel - A **Commando Run** to execute if the prompt is dismissed (i.e. the user hits escape). Note: This will cancel execution of any remaining commands.
 
 #### Example
 
@@ -232,6 +231,8 @@ msg - The message to display to the user.  Default: "Are you sure?"
 _Asks the user if they wish to delete the current file. If "Cancel" is clicked, execution stops. If "OK" is clicked, the current file is deleted._
 
 ### commando_switch
+
+
 
 #### Input
 #### Output
