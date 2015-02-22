@@ -190,7 +190,11 @@ caption - The prompt. Required.
 
 initial_text - The value to pre-fill the input box with. Default: None
 
-on_done - The commands to run when a value is entered.
+on_done - A list of commands (a.k.a. **Commando Run**) to execute after a value is entered. Note: If this parameter is provided, the normal execution path is abandoned, meaning any commands in the original run after this command is ignored.  If this parameter is not provided, the remaining commands in the run are used instead.
+
+on_change - A **Commando Run** to execute every time a value is changed. The input will be the new value.
+
+on_cancel - A **Commando Run** to execute if the prompt is dismissed (i.e. the user hits escape).
 
 #### Example
 
@@ -200,14 +204,32 @@ on_done - The commands to run when a value is entered.
 "on_cancel": [["commando_show_panel", {"input": "CANCELED!"}]]}]
 ```
 
-_Open the file entered in the input panel (defaults to my .gitconfig). If the input is canceled (escape is pressed) then a panel is opened with the message "CANCELED!"_
+_Open the file entered in the input panel (defaults to my .gitconfig). If the input is canceled then a panel is opened with the message "CANCELED!"_
 
 ### commando_ok_cancel_dialog
 
+Prompts the user to confirm the execution of the remaining commands.
+
 #### Input
+
+Passed through to the output.
+
 #### Output
+
+The input.
+
 #### Args
+
+msg - The message to display to the user.  Default: "Are you sure?"
+
 #### Example
+
+```json
+["commando_ok_cancel_dialog", {"msg": "Are you sure you wish to delete this file?"}],
+["commando_exec", {"cmd": ["rm", "$file"]}]
+```
+
+_Asks the user if they wish to delete the current file. If "Cancel" is clicked, execution stops. If "OK" is clicked, the current file is deleted._
 
 ### commando_switch
 
