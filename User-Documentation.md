@@ -81,6 +81,8 @@ syntax - The syntax file to use for new buffer. If the value is just a name (not
 ["commando_new_file", {"syntax": "Diff", "scratch": true, "readonly": true, "name": "Git Diff"}]
 ```
 
+_Creates a new read-only scratch buffer named Git Diff using the syntax file Packages/Diff/Diff.tmLanguage_
+
 ### commando_open_file
 
 ### commando_show_panel
