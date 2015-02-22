@@ -107,21 +107,68 @@ None.
 "commando_open_file"
 ```
 
-_Opens the first file in my home directory.  (Note: This doesn't quite work yet due to a bug in v0.2.0, but it will!)_
+_Opens the first file in my home directory. (TODO: This doesn't quite work yet due to a bug in v0.2.0, but it will!)_
 
 ### commando_show_panel
 
+Opens a panel.
+
 #### Input
+
+Used as the contents of the panel.
+
 #### Output
+
+None (TODO: Should be the contents of the buffer. Will be fixed.)
+
 #### Args
+
+None
+
 #### Example
+
+```json
+["commando_exec", {"cmd": ["cat", "$file"]}],
+"commando_show_panel"
+```
+
+_Opens a panel containing the contents of the current file._
 
 ### commando_quick_panel
 
+Opens a drop-down box (called a quick panel in Sublime) containing the items provided in the input.
+
 #### Input
+
+The list of items to show in the drop down.
+
 #### Output
+
+The value selected from the drop-down.
+
 #### Args
+
+on_done - A list of commands (a.k.a. **Commando Run**) to execute after an item is selected in the drop-down.  Note: If this parameter is provided, the normal execution path is abandoned, meaning any commands in the original run after this command is ignored.  If this parameter is not provided, the remaining commands in the run are used instead.
+
 #### Example
+
+```json
+["commando_exec", {"cmd": ["find", "/Users/eric", "-depth", "1", "-type", "f"]}],
+"commando_split",
+["commando_quick_panel", {"on_done": ["commando_open_file"]}],
+"commando_show_panel" // note, this is ever executed
+```
+
+_or_
+
+```json
+["commando_exec", {"cmd": ["find", "/Users/eric", "-depth", "1", "-type", "f"]}],
+"commando_split",
+"commando_quick_panel",
+"commando_open_file"
+```
+
+_List the files in my home directory in a quick panel, and then opens the selected file._
 
 ### commando_input_panel
 
@@ -143,3 +190,30 @@ _Opens the first file in my home directory.  (Note: This doesn't quite work yet 
 #### Output
 #### Args
 #### Example
+
+### commando_split (TODO: Not yet released.)
+
+Splits the input.
+
+#### Input
+
+The string to be split.
+
+#### Output
+
+The results of the split.
+
+#### Args
+
+sep - The character to use as the separator. Default: \n
+
+limit - The max number of splits to perform. Default: -1
+
+#### Example
+
+
+```json
+["commando_exec", {"cmd": ["ls", "-l", "/Users/eric/"]}],
+"commando_split",
+"commando_quick_panel"
+```
