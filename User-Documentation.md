@@ -207,7 +207,7 @@ on_cancel - A **Commando Run** to execute if the prompt is dismissed (i.e. the u
 
 ```json
 ["commando_input_panel", {"caption": "Filename: ", "initial_text": "/Users/eric/.gitconfig",
-"on_done": "commando_open_file",
+"on_done": ["commando_open_file"],
 "on_cancel": [["commando_show_panel", {"input": "CANCELED!"}]]}]
 ```
 
