@@ -232,14 +232,35 @@ _Asks the user if they wish to delete the current file. If "Cancel" is clicked, 
 
 ### commando_switch
 
-
+Allows conditional execution based on the input.
 
 #### Input
+
+Used to determine which commands to execute.
+
 #### Output
+
+None
+
 #### Args
+
+Any input value - A list of commands to execute if the input matches the argument name.
+
+default - A list of commands to execute if the input does not match any argument. Default: None
+
 #### Example
 
-### commando_split (TODO: Not yet released.)
+```json
+["commando_exec", {"cmd": ["whoami"]}],
+["commando_switch", {
+  "eric": [["commando_show_panel", {"input": "Hello sir!"}]],
+  "default": [["commando_show_panel", {"input": "You're not eric ..."}]]
+}]
+```
+
+_If the current user is 'eric' then open a panel saying "Hello sir!", otherwise open a panel saying "You're not eric ..."_
+
+### commando_split
 
 Splits the input.
 
@@ -258,7 +279,6 @@ sep - The character to use as the separator. Default: \n
 limit - The max number of splits to perform. Default: -1
 
 #### Example
-
 
 ```json
 ["commando_exec", {"cmd": ["ls", "-l", "/Users/eric/"]}],
