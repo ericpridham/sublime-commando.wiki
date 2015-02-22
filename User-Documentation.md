@@ -63,7 +63,7 @@ Used as the contents of the new buffer.
 
 #### Output
 
-The contents of the buffer.
+The contents of the buffer (after it is closed).
 
 #### Args
 
@@ -85,9 +85,61 @@ _Creates a new read-only scratch buffer named Git Diff using the syntax file Pac
 
 ### commando_open_file
 
+Opens a file into a new buffer.
+
+#### Input
+
+The filename.
+
+#### Output
+
+The contents of the file after it is closed.
+
+#### Args
+
+None.
+
+#### Example
+
+```json
+["commando_exec", {"cmd": ["find", "/Users/eric", "-depth", "1", "-type", "f"]}],
+["commando_exec", {"cmd": ["head", "-1"]}],
+"commando_open_file"
+```
+
+_Opens the first file in my home directory.  (Note: This doesn't quite work yet due to a bug in v0.2.0, but it will!)_
+
 ### commando_show_panel
 
+#### Input
+#### Output
+#### Args
+#### Example
+
 ### commando_quick_panel
+
+#### Input
+#### Output
+#### Args
+#### Example
+
 ### commando_input_panel
+
+#### Input
+#### Output
+#### Args
+#### Example
+
 ### commando_ok_cancel_dialog
+
+#### Input
+#### Output
+#### Args
+#### Example
+
 ### commando_switch
+
+#### Input
+#### Output
+#### Args
+#### Example
