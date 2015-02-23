@@ -19,7 +19,7 @@ The `commands` parameter is a list of commando commands.  Each commando command 
 
 However, a command can potentially change the execution by injecting more commands to execute (see `commando_input_panel`) or stopping the execution completely (when Cancel is selected in `commando_ok_cancel_dialog`). The goal is to make each command behave the way you would expect it to.
 
-**Commando Cmd** (a.k.a. commando command) - A single command that can be used within a *Commando Run*.
+**Commando Command** (a.k.a. commando "cmd") - A single command that can be used within a *Commando Run*.
 
 ## Commands
 
