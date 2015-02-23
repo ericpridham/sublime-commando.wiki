@@ -11,7 +11,7 @@
 }}
 ```
 
-The `commands` parameter is a list of commando commands.  Each commando command is either a string (for a command that doesn't require any parameters), or a list with two elements [_command_, _args_] where _args_ is a dict.
+The `commands` arg is a list of commando commands.  Each commando command is either a string (for a command that doesn't require any args), or a list with two elements [_command_, _args_] where _args_ is a dict.
 
 ## Core Concepts
 
@@ -25,7 +25,7 @@ However, a command can potentially change the execution by injecting more comman
 
 Notes:
 
-**Input Parameter** - Every commando command accepts a special parameter called "input".  If provided, that value is used as the input to the command in place of the standard input (e.g. the output of the previous command.)
+**`input` Arg** - Every commando command accepts a special arg called `input`.  If provided, that value is used as the input to the command in place of the standard input (e.g. the output of the previous command.)
 
 **Variable Substitutions** - Some variable substitutions are supported within string command arguments (and within the "cmd" list in `command_exec`).  These are:
 
@@ -47,13 +47,13 @@ The stdout of the executed command.
 
 #### Args
 
-cmd - The command to be executed, sent as a list (i.e. ["ls", "-l", "/path/to/somewhere"]).
+`cmd` - The command to be executed, sent as a list (i.e. ["ls", "-l", "/path/to/somewhere"]).
 
-working_dir - The directory to execute the command from. Default: he path to the current open file (or the path to the first folder in the project).
+`working_dir` - The directory to execute the command from. Default: he path to the current open file (or the path to the first folder in the project).
 
-env - A dict containing environment variables to be set for the command. Default: None
+`env` - A dict containing environment variables to be set for the command. Default: None
 
-encoding - The expected encoding of the output of the command. Default: "utf-8".
+`encoding` - The expected encoding of the output of the command. Default: "utf-8".
 
 #### Example
 
@@ -77,13 +77,13 @@ The contents of the buffer (after it is closed).
 
 #### Args
 
-name - The name of the buffer. Will be used as the title of the tab, and the default name if the buffer is saved to a file.
+`name` - The name of the buffer. Will be used as the title of the tab, and the default name if the buffer is saved to a file.
 
-scratch - The scratch flag for the buffer. Scratch buffers are never marked as dirty. Usually used for display-only buffers that aren't meant to be saved  Default: false
+`scratch` - The scratch flag for the buffer. Scratch buffers are never marked as dirty. Usually used for display-only buffers that aren't meant to be saved  Default: false
 
-readonly - The read-only flag for the buffer. Read-only buffers can't be edited.  Default: false
+`readonly` - The read-only flag for the buffer. Read-only buffers can't be edited.  Default: false
 
-syntax - The syntax file to use for new buffer. If the value is just a name (not a path) it assumes the full path Packages/_syntax_/_syntax_.tmLanguage. Default: None
+`syntax` - The syntax file to use for new buffer. If the value is just a name (not a path) it assumes the full path Packages/_syntax_/_syntax_.tmLanguage. Default: None
 
 #### Example
 
@@ -158,7 +158,7 @@ The value selected from the drop-down.
 
 #### Args
 
-on_done - A list of commands (a.k.a. **Commando Run**) to execute after an item is selected in the drop-down, but before any remaining commands.
+`on_done` - A list of commands (a.k.a. **Commando Run**) to execute after an item is selected in the drop-down, but before any remaining commands.
 
 #### Example
 
@@ -193,15 +193,15 @@ The value entered.
 
 #### Args
 
-caption - The prompt. Required.
+`caption` - The prompt. Required.
 
-initial_text - The value to pre-fill the input box with. Default: None
+`initial_text` - The value to pre-fill the input box with. Default: None
 
-on_done - A list of commands (a.k.a. **Commando Run**) to execute after a value is entered, but before any remaining commands.
+`on_done` - A list of commands (a.k.a. **Commando Run**) to execute after a value is entered, but before any remaining commands.
 
-on_change - A **Commando Run** to execute every time a value is changed. The input will be the new value.
+`on_change` - A **Commando Run** to execute every time a value is changed. The input will be the new value.
 
-on_cancel - A **Commando Run** to execute if the prompt is dismissed (i.e. the user hits escape). Note: This will cancel execution of any remaining commands.
+`on_cancel` - A **Commando Run** to execute if the prompt is dismissed (i.e. the user hits escape). Note: This will cancel execution of any remaining commands.
 
 #### Example
 
@@ -252,9 +252,9 @@ None
 
 #### Args
 
-Any input value - A list of commands to execute if the input matches the argument name.
+`(any input value)` - A list of commands to execute if the input matches the argument name.
 
-default - A list of commands to execute if the input does not match any argument. Default: None
+`default` - A list of commands to execute if the input does not match any argument. Default: None
 
 #### Example
 
