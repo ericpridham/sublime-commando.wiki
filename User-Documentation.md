@@ -2,6 +2,21 @@
 
 ## Usage
 
+*Packages/User/My Commands.sublime-commands*
+
+```json
+{ "caption": "Diff File", "command": "commando", "args": {
+  "commands": [
+    ["commando_exec", {"cmd": ["git", "diff", "$file"]}],
+    ["commando_new_file", {"syntax": "Diff", "scratch": true, "readonly": true, "name": "Git Diff"}]
+  ]
+}}
+```
+
+or
+
+*Packages/User/Default (`<Your OS>`).sublime-keymap*
+
 ```json
 { "keys": ["ctrl+shift+d"], "command": "commando", "args": {
   "commands": [
