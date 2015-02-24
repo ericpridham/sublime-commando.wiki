@@ -1,4 +1,4 @@
-## Keymap Commands
+## Built-In Commands
 
 Check out the [[User Documentation]].
 
